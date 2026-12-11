@@ -1,0 +1,21 @@
+{
+  "name": "fb-quick-copy",
+  "private": true,
+  "version": "1.0.3",
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:browser": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "release": "node scripts/release.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "eslint": "^9.39.0",
+    "globals": "^16.5.0",
+    "prettier": "^3.7.0"
+  }
+}

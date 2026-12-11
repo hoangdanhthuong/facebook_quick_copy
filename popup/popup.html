@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FB Quick Copy</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="../icons/icon-48.png" alt="" width="36" height="36" />
+      <div>
+        <h1>FB Quick Copy</h1>
+        <p id="version"></p>
+      </div>
+      <span id="status" role="status"></span>
+    </header>
+    <main>
+      <form id="settings">
+        <section aria-labelledby="general">
+          <h2 id="general">General</h2>
+          <div id="general-fields"></div>
+        </section>
+        <details open>
+          <summary>Supported content</summary>
+          <div id="content-fields"></div>
+        </details>
+        <details>
+          <summary>Copy settings</summary>
+          <div id="copy-fields"></div>
+        </details>
+        <details>
+          <summary>Notifications</summary>
+          <div id="notification-fields"></div>
+        </details>
+        <section aria-label="Appearance">
+          <div id="appearance-fields"></div>
+        </section>
+      </form>
+      <p id="feedback" role="status"></p>
+    </main>
+    <footer>
+      <button id="reset" type="button">Reset to defaults</button>
+      <button id="shortcuts" type="button">Keyboard shortcuts</button>
+      <p>Settings and copying stay on this device.</p>
+    </footer>
+  </body>
+</html>

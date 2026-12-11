@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Local Facebook DOM Fixture</title>
+    <style>
+      body {
+        font:
+          16px/1.5 Arial,
+          sans-serif;
+        margin: 40px 120px;
+      }
+      article,
+      [role="dialog"] {
+        max-width: 580px;
+        margin: 14px 0;
+      }
+      [role="article"] {
+        margin-left: 20px;
+      }
+      button,
+      [role="button"] {
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="xfn251 xaf2911">
+        <h2>
+          <a
+            data-testid="post-author"
+            href="/people/example"
+            onclick="event.preventDefault()"
+            >Example Author</a
+          >
+        </h2>
+        <a href="/example/posts/123" onclick="event.preventDefault()"
+          >Yesterday</a
+        >
+        <div id="post" data-ad-preview="message">
+          <div>
+            <span id="caption"
+              >First paragraph. I would like to share something. 👨‍👩‍👧‍👦 🇻🇳</span
+            >
+          </div>
+          <br />
+          <div>
+            Second paragraph, tiếng Việt.
+            <a id="story-link" href="/example" onclick="event.preventDefault()"
+              >#still-a-link</a
+            >
+            <span>@Friend</span>
+          </div>
+          <div hidden>Duplicate hidden text</div>
+          <button>See translation</button>
+          <time>2h</time>
+        </div>
+        <button id="reaction">Like</button>
+        <input id="editor" aria-label="Write a comment" />
+        <div role="article" aria-label="Comment by Riley">
+          <strong
+            ><a
+              data-testid="comment-author"
+              href="/riley"
+              onclick="event.preventDefault()"
+              >Riley</a
+            ></strong
+          >
+          <div id="comment" data-testid="comment-body">
+            <div>Part 2 with emoji 🥳.</div>
+            <div>Another paragraph.</div>
+          </div>
+          <div role="article" aria-label="Reply by Morgan">
+            <div id="reply" data-testid="comment-body">
+              Part 3 begins here.<br />Reply continuation.
+            </div>
+          </div>
+        </div>
+        <div role="article" aria-label="Comment by Kai">
+          <div id="neighbor" dir="auto">A neighboring comment.</div>
+        </div>
+      </article>
+      <article>
+        <div id="long" data-ad-comet-preview="message">
+          <span>Full-length: </span><span id="long-data"></span>
+        </div>
+      </article>
+      <article>
+        <div id="expand" data-ad-preview="message">
+          <span id="short">Expand the selected story…</span>
+          <button id="expand-button">Xem thêm</button>
+        </div>
+        <div id="unrelated" role="article" aria-label="Comment by Lee">
+          <div dir="auto">
+            Another expandable comment
+            <button id="unrelated-button">See more</button>
+          </div>
+        </div>
+        <div id="failed" data-ad-preview="message">
+          <span>This is still collapsed…</span> <button>Voir plus</button>
+        </div>
+      </article>
+      <div role="dialog" aria-label="Reels modal" data-testid="reel">
+        <video id="video" controls width="150" height="80"></video>
+        <div id="reel" data-testid="reel-caption">Reel modal caption.</div>
+        <div role="article" aria-label="Comment by Pat">
+          <div id="reel-comment" dir="auto">A comment on a Reel.</div>
+        </div>
+      </div>
+      <div role="dialog" aria-label="Photo viewer">
+        <div id="photo" data-testid="post_message">
+          Photo caption in a post modal.
+        </div>
+      </div>
+      <div role="dialog" aria-label="Video viewer">
+        <div data-ad-rendering-role="story_message">
+          <div id="fallback" dir="auto">Scoped fallback caption.</div>
+        </div>
+      </div>
+      <article>
+        <div id="unknown" dir="auto">Ambiguous text near the interface.</div>
+      </article>
+      <div role="log" aria-label="Messenger conversation">
+        <div id="private" data-ad-preview="message">
+          Private conversation fixture.
+        </div>
+      </div>
+    </main>
+    <script>
+      document.querySelector("#long-data").textContent =
+        "Văn bản dài 🙂. ".repeat(2400) + "End.";
+      document.querySelector("#expand-button").onclick = () =>
+        setTimeout(() => {
+          const old = document.querySelector("#expand");
+          const replacement = document.createElement("div");
+          replacement.id = old.id;
+          replacement.dataset.adPreview = "message";
+          replacement.textContent =
+            "Expand the selected story and get the full text.";
+          old.replaceWith(replacement);
+        }, 200);
+      document.querySelector("#unrelated-button").onclick = (event) => {
+        event.target.hidden = true;
+      };
+      document.querySelector("#reaction").onclick = (event) => {
+        event.target.dataset.clicked = "yes";
+      };
+    </script>
+  </body>
+</html>
